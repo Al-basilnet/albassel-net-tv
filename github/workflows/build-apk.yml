@@ -50,15 +50,15 @@ jobs:
               os.makedirs(out_dir, exist_ok=True)
 
               fg_canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-              safe_size = int(size * 0.66)
+              safe_size = int(size * 0.78)
               fg_resized = src.resize((safe_size, safe_size), Image.Resampling.LANCZOS)
               offset = ((size - safe_size) // 2, (size - safe_size) // 2)
               fg_canvas.paste(fg_resized, offset, fg_resized)
               fg_canvas.save(f"{out_dir}/ic_launcher_foreground.png")
 
-              legacy_size = int(size * 0.75)
+              legacy_size = int(size * 0.92)
               bg = Image.new("RGBA", (legacy_size, legacy_size), (5, 10, 20, 255))
-              lg_inner = int(legacy_size * 0.84)
+              lg_inner = int(legacy_size * 0.94)
               lg_resized = src.resize((lg_inner, lg_inner), Image.Resampling.LANCZOS)
               lg_offset = ((legacy_size - lg_inner) // 2, (legacy_size - lg_inner) // 2)
               bg.paste(lg_resized, lg_offset, lg_resized)
